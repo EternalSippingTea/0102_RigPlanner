@@ -59,7 +59,6 @@ dependencies {
 
     implementation(libs.retrofit.serialization)
     implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
     implementation(libs.kotlin.serialization)
     implementation(libs.navigation.compose)
     implementation(libs.lifecycle.runtime.compose)
