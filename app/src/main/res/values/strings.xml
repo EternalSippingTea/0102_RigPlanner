@@ -16,6 +16,7 @@
     <string name="wishlist">Wishlist</string>
     <string name="detail_wishlist">Detail Wishlist</string>
     <string name="form_wishlist">Form Wishlist</string>
+    <string name="pilih_komponen_wishlist">Pilih Komponen</string>
     <string name="catatan">Catatan Upgrade</string>
     <string name="detail_catatan">Detail Catatan</string>
     <string name="form_catatan">Form Catatan</string>
@@ -31,4 +32,5 @@
     <string name="batal">Batal</string>
     <string name="cari">Cari</string>
     <string name="memuat">Memuat…</string>
+    <string name="sesi_berakhir">Sesi berakhir. Silakan masuk kembali.</string>
 </resources>
