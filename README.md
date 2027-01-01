@@ -52,7 +52,7 @@ Nomor fitur mengikuti Bab 3 pada SRS.
 | Catatan Upgrade | ✅ | Filter konfigurasi, status, dan prioritas. |
 | Ekspor & File Tersimpan | ✅ | Setiap akun memiliki folder berkas sendiri. |
 | Profil & Bantuan | ✅ | Info akun, panduan singkat, dan batasan aplikasi. |
-| Validasi formulir | ✅ | `viewmodel/Validasi.kt`, dengan 13 unit test bersama pesan galat. |
+| Validasi formulir | ✅ | `viewmodel/Validasi.kt`, dengan 14 unit test bersama pesan galat. |
 | Penanganan galat & sesi | ✅ | Aplikasi tetap berjalan saat backend mati, dan Login menampilkan pesan jika sesi berakhir. |
 | Tema aplikasi | ✅ | Navy dan emas, tema terang dan gelap, orientasi portrait (`ui/theme/`). |
 
@@ -109,7 +109,7 @@ Berikut progress pengembangan berdasarkan riwayat commit.
 - **Filter & Catatan:** Filter kategori komponen terpasang, filter konfigurasi pada catatan, dan pesan jika belum ada konfigurasi ([`dc95788`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/dc95788), [`a34059c`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/a34059c), [`a9d8d38`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/a9d8d38), [`027bb58`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/027bb58)).
 - **Tampilan Baru:** Kartu, filter, dan bilah atas yang seragam di semua halaman ([`7c5e6e4`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/7c5e6e4), [`7206716`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/7206716), [`c974c3e`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/c974c3e), [`cbfcbd7`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/cbfcbd7), [`ecbe0a0`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/ecbe0a0), [`eda4d16`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/eda4d16), [`d312a32`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/d312a32), [`d7327a6`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/d7327a6), [`4d7ba78`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/4d7ba78), [`3919d06`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/3919d06)).
 - **Navigasi Wishlist:** Tambah wishlist langsung dari menu Wishlist ([`b87c7ca`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/b87c7ca), [`3dd7025`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/3dd7025)).
-- **README:** Pembaruan status fitur dan progres ([`54274a6`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/54274a6)).
+- **README:** Pembaruan status fitur dan progres ([`54274a6`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/54274a6), [`833edc7`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/833edc7)).
 
 ---
 
@@ -145,7 +145,7 @@ Berikut progress pengembangan berdasarkan riwayat commit.
 
 3. Tekan **Run**. Jika tidak terhubung, pastikan firewall laptop mengizinkan port 3000.
 
-Untuk Android 17, gunakan cara USB karena koneksi ke jaringan lokal membutuhkan izin tambahan yang belum ada di aplikasi ini.
+Aplikasi memakai `targetSdk 36` supaya HP Android 17 tetap dapat terhubung lewat Wi-Fi tanpa izin tambahan.
 
 ### Unit Test
 
