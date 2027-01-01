@@ -59,7 +59,7 @@ fun HalamanKatalog(
         },
         bottomBar = bottomBar,
         floatingActionButton = {
-            TombolTambah("Tambah komponen kustom", onClick = navigateToTambah)
+            TombolTambah("Tambah Komponen Kustom", onClick = navigateToTambah)
         }
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding).padding(horizontal = 16.dp)) {
