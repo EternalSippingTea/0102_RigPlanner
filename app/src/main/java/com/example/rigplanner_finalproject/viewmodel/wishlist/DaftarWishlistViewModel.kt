@@ -70,14 +70,21 @@ class DaftarWishlistViewModel(
         }
     }
 
-    // Ekspor daftar yang sedang tampil
+    // REQ-65, REQ-69: ambil data terbaru dari backend (sesuai filter yang dipilih), lalu tulis berkas
     fun ekspor(format: FormatEkspor) {
-        val daftar = (statusUi as? StatusUi.Success)?.data ?: return
-        if (daftar.isEmpty()) {
-            pesan = "Tidak ada wishlist untuk diekspor."
-            return
-        }
         viewModelScope.launch {
+            val daftar = try {
+                repositoryWishlist.getWishlist(kataKunci.ifBlank { null }, kategori, prioritas)
+            } catch (e: Exception) {
+                pesan = "Ekspor gagal: ${ambilPesanError(e)}"
+                return@launch
+            }
+            statusUi = StatusUi.Success(daftar)
+            if (daftar.isEmpty()) {
+                pesan = "Tidak ada wishlist untuk diekspor."
+                return@launch
+            }
+
             pesan = try {
                 val berkas = repositoryFile.eksporWishlist(daftar, format)
                 "Berhasil disimpan: ${berkas.name}\nLokasi: ${berkas.parent}"
