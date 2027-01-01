@@ -14,7 +14,8 @@ android {
     defaultConfig {
         applicationId = "com.example.rigplanner_finalproject"
         minSdk = 24
-        targetSdk = 37
+        // 36, bukan 37: mulai target 37, Android 17 memblokir akses ke backend lewat Wi-Fi tanpa izin tambahan
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
