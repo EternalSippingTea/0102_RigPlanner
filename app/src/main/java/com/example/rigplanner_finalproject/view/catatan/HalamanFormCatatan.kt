@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -22,6 +21,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.rigplanner_finalproject.R
 import com.example.rigplanner_finalproject.modeldata.Prioritas
 import com.example.rigplanner_finalproject.view.KolomTeks
+import com.example.rigplanner_finalproject.view.PesanGalatForm
 import com.example.rigplanner_finalproject.view.PilihanDropdown
 import com.example.rigplanner_finalproject.view.RigTopAppBar
 import com.example.rigplanner_finalproject.viewmodel.BatasInput
@@ -88,7 +88,7 @@ fun HalamanFormCatatan(
                 }
             }
 
-            ui.pesanError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            PesanGalatForm(ui.pesanError, ui.errors)
 
             Button(
                 onClick = { viewModel.simpan(onBerhasil = navigateBack) },

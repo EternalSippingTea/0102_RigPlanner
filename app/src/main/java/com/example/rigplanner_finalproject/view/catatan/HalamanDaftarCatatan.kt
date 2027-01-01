@@ -2,19 +2,12 @@ package com.example.rigplanner_finalproject.view.catatan
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -34,9 +27,14 @@ import com.example.rigplanner_finalproject.modeldata.Prioritas
 import com.example.rigplanner_finalproject.uicontroller.route.catatan.DestinasiDaftarCatatan
 import com.example.rigplanner_finalproject.view.BarisFilter
 import com.example.rigplanner_finalproject.view.EmptyScreen
+import com.example.rigplanner_finalproject.view.FilterMenu
+import com.example.rigplanner_finalproject.view.JarakDaftar
+import com.example.rigplanner_finalproject.view.KartuRig
 import com.example.rigplanner_finalproject.view.KolomCari
 import com.example.rigplanner_finalproject.view.KontenStatus
 import com.example.rigplanner_finalproject.view.RigTopAppBar
+import com.example.rigplanner_finalproject.view.TeksKeterangan
+import com.example.rigplanner_finalproject.view.TombolTambah
 import com.example.rigplanner_finalproject.viewmodel.PenyediaViewModel
 import com.example.rigplanner_finalproject.viewmodel.catatan.DaftarCatatanViewModel
 
@@ -69,31 +67,31 @@ fun HalamanDaftarCatatan(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { navigateToTambah(viewModel.idKonfigurasi ?: -1) }) {
-                Icon(Icons.Default.Add, contentDescription = "Tambah catatan")
-            }
+            TombolTambah("Tambah catatan", onClick = { navigateToTambah(viewModel.idKonfigurasi ?: -1) })
         }
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding).padding(horizontal = 16.dp)) {
             KolomCari(viewModel.kataKunci, viewModel::updateKataKunci, "Cari judul atau isi")
-            BarisFilter(
-                pilihan = listOf(null to "Semua status", "undone" to "Belum selesai", "done" to "Selesai"),
-                terpilih = viewModel.status,
-                onPilih = viewModel::updateStatus,
-                modifier = Modifier.padding(top = 8.dp)
-            )
-            BarisFilter(
-                pilihan = listOf<Pair<String?, String>>(null to "Semua prioritas") + Prioritas.entries.map { it.name to it.label },
-                terpilih = viewModel.prioritas,
-                onPilih = viewModel::updatePrioritas
-            )
+            BarisFilter {
+                FilterMenu(
+                    listOf<Pair<String?, String>>(null to "Semua konfigurasi") + viewModel.daftarKonfigurasi.map { it.id.toString() to it.name },
+                    viewModel.idKonfigurasi?.toString(),
+                    onPilih = { viewModel.updateKonfigurasi(it?.toInt()) }
+                )
+                FilterMenu(
+                    listOf(null to "Semua status", "undone" to "Belum selesai", "done" to "Selesai"),
+                    viewModel.status,
+                    viewModel::updateStatus
+                )
+                FilterMenu(listOf<Pair<String?, String>>(null to "Semua prioritas") + Prioritas.entries.map { it.name to it.label }, viewModel.prioritas, viewModel::updatePrioritas)
+            }
 
             KontenStatus(viewModel.statusUi, onCobaLagi = viewModel::loadCatatan) { daftar ->
                 if (daftar.isEmpty()) {
                     EmptyScreen("Belum ada catatan.")
                 } else {
                     LazyColumn(
-                        contentPadding = PaddingValues(vertical = 8.dp),
+                        contentPadding = JarakDaftar,
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxSize()
                     ) {
@@ -114,21 +112,18 @@ fun HalamanDaftarCatatan(
 // REQ-59: judul, nama konfigurasi, prioritas, status selesai
 @Composable
 private fun KartuCatatan(catatan: DataCatatan, onClick: () -> Unit, onCentang: (Boolean) -> Unit) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(checked = catatan.isDone, onCheckedChange = onCentang)
-            Column(modifier = Modifier.weight(1f)) {
+    KartuRig(onClick = onClick) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     catatan.title,
                     style = MaterialTheme.typography.titleMedium,
                     textDecoration = if (catatan.isDone) TextDecoration.LineThrough else null
                 )
-                Text(
-                    "${catatan.build?.name.orEmpty()} · Prioritas ${Prioritas.label(catatan.priority)} · " +
-                        if (catatan.isDone) "Selesai" else "Belum selesai",
-                    style = MaterialTheme.typography.bodySmall
-                )
+                TeksKeterangan(catatan.build?.name.orEmpty())
+                TeksKeterangan("Prioritas ${Prioritas.label(catatan.priority)} · " + if (catatan.isDone) "Selesai" else "Belum selesai")
             }
+            Checkbox(checked = catatan.isDone, onCheckedChange = onCentang)
         }
     }
 }
