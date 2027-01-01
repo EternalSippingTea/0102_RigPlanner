@@ -86,7 +86,7 @@ fun HalamanRegister(
                 enabled = !ui.sedangProses,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(if (ui.sedangProses) stringResource(R.string.memuat) else stringResource(R.string.register))
+                Text(if (ui.sedangProses) stringResource(R.string.memuat) else "Daftar")
             }
         }
     }
