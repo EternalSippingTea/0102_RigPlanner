@@ -22,9 +22,9 @@ import com.example.rigplanner_finalproject.modeldata.DAFTAR_KATEGORI
 import com.example.rigplanner_finalproject.modeldata.FIELD_SPESIFIKASI
 import com.example.rigplanner_finalproject.uicontroller.route.komponen.DestinasiFormKomponen
 import com.example.rigplanner_finalproject.view.KolomTeks
-import com.example.rigplanner_finalproject.view.PesanGalatForm
 import com.example.rigplanner_finalproject.view.PilihanDropdown
 import com.example.rigplanner_finalproject.view.RigTopAppBar
+import com.example.rigplanner_finalproject.view.SnackbarGalatForm
 import com.example.rigplanner_finalproject.viewmodel.BatasInput
 import com.example.rigplanner_finalproject.viewmodel.PenyediaViewModel
 import com.example.rigplanner_finalproject.viewmodel.komponen.FormKomponenViewModel
@@ -45,7 +45,8 @@ fun HalamanFormKomponen(
                 canNavigateBack = true,
                 navigateUp = navigateBack
             )
-        }
+        },
+        snackbarHost = { SnackbarGalatForm(ui.pesanError, ui.errors, viewModel::hapusPesan) }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -108,8 +109,6 @@ fun HalamanFormKomponen(
                 singleLine = false,
                 minLines = 3
             )
-
-            PesanGalatForm(ui.pesanError, ui.errors)
 
             Button(
                 onClick = { viewModel.simpan(onBerhasil = navigateBack) },
