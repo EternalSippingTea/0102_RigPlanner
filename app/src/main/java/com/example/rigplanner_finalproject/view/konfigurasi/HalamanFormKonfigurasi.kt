@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +19,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.rigplanner_finalproject.R
 import com.example.rigplanner_finalproject.modeldata.Tujuan
 import com.example.rigplanner_finalproject.view.KolomTeks
+import com.example.rigplanner_finalproject.view.PesanGalatForm
 import com.example.rigplanner_finalproject.view.PilihanDropdown
 import com.example.rigplanner_finalproject.view.RigTopAppBar
 import com.example.rigplanner_finalproject.viewmodel.BatasInput
@@ -29,6 +29,7 @@ import com.example.rigplanner_finalproject.viewmodel.konfigurasi.FormKonfigurasi
 @Composable
 fun HalamanFormKonfigurasi(
     navigateBack: () -> Unit,
+    navigateToDetail: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: FormKonfigurasiViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -77,10 +78,10 @@ fun HalamanFormKonfigurasi(
                 minLines = 3
             )
 
-            ui.pesanError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            PesanGalatForm(ui.pesanError, ui.errors)
 
             Button(
-                onClick = { viewModel.simpan(onBerhasil = navigateBack) },
+                onClick = { viewModel.simpan(onDibuat = navigateToDetail, onDiubah = navigateBack) },
                 enabled = !ui.sedangProses,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
             ) {
