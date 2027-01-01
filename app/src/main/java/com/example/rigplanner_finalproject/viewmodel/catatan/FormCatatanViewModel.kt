@@ -42,7 +42,10 @@ class FormCatatanViewModel(
                 if (isBaru) {
                     daftarKonfigurasi = repositoryKonfigurasi.getKonfigurasi(null, null)
                     val awal = idKonfigurasiAwal.takeIf { it != -1 } ?: daftarKonfigurasi.firstOrNull()?.id
-                    uiState = uiState.copy(buildId = awal)
+                    uiState = uiState.copy(
+                        buildId = awal,
+                        pesanError = if (awal == null) "Belum ada konfigurasi. Buat konfigurasi terlebih dahulu." else null
+                    )
                 } else {
                     uiState = repositoryCatatan.getSatuCatatan(idCatatan).toUiStateForm()
                 }
