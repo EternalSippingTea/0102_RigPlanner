@@ -52,6 +52,10 @@ class FormWishlistViewModel(
         uiState = baru.copy(errors = if (uiState.errors.isEmpty()) emptyMap() else baru.cekInput(), pesanError = null)
     }
 
+    fun hapusPesan() {
+        uiState = uiState.copy(pesanError = null)
+    }
+
     fun simpan(onBerhasil: () -> Unit) {
         val errors = uiState.cekInput()
         if (errors.isNotEmpty()) {
@@ -60,7 +64,7 @@ class FormWishlistViewModel(
         }
 
         viewModelScope.launch {
-            uiState = uiState.copy(sedangProses = true)
+            uiState = uiState.copy(sedangProses = true, pesanError = null)
             try {
                 if (isBaru) repositoryWishlist.tambahWishlist(uiState.toWishlistRequest(isBaru = true))
                 else repositoryWishlist.editWishlist(idWishlist, uiState.toWishlistRequest(isBaru = false))

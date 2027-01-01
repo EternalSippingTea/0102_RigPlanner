@@ -23,9 +23,9 @@ import com.example.rigplanner_finalproject.modeldata.formatRupiah
 import com.example.rigplanner_finalproject.view.BarisInfo
 import com.example.rigplanner_finalproject.view.KartuRig
 import com.example.rigplanner_finalproject.view.KolomTeks
-import com.example.rigplanner_finalproject.view.PesanGalatForm
 import com.example.rigplanner_finalproject.view.PilihanDropdown
 import com.example.rigplanner_finalproject.view.RigTopAppBar
+import com.example.rigplanner_finalproject.view.SnackbarGalatForm
 import com.example.rigplanner_finalproject.viewmodel.BatasInput
 import com.example.rigplanner_finalproject.viewmodel.PenyediaViewModel
 import com.example.rigplanner_finalproject.viewmodel.wishlist.FormWishlistViewModel
@@ -47,7 +47,8 @@ fun HalamanFormWishlist(
                 canNavigateBack = true,
                 navigateUp = navigateBack
             )
-        }
+        },
+        snackbarHost = { SnackbarGalatForm(ui.pesanError, ui.errors, viewModel::hapusPesan) }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -89,8 +90,6 @@ fun HalamanFormWishlist(
                 singleLine = false,
                 minLines = 3
             )
-
-            PesanGalatForm(ui.pesanError, ui.errors)
 
             Button(
                 onClick = { viewModel.simpan(onBerhasil = onTersimpan) },
