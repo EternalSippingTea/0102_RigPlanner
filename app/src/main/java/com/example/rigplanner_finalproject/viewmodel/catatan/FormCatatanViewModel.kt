@@ -44,7 +44,7 @@ class FormCatatanViewModel(
                     val awal = idKonfigurasiAwal.takeIf { it != -1 } ?: daftarKonfigurasi.firstOrNull()?.id
                     uiState = uiState.copy(
                         buildId = awal,
-                        pesanError = if (awal == null) "Belum ada konfigurasi. Buat konfigurasi terlebih dahulu." else null
+                        errors = if (awal == null) mapOf("build_id" to "Belum ada konfigurasi. Buat konfigurasi terlebih dahulu.") else emptyMap()
                     )
                 } else {
                     uiState = repositoryCatatan.getSatuCatatan(idCatatan).toUiStateForm()
@@ -60,6 +60,10 @@ class FormCatatanViewModel(
         uiState = baru.copy(errors = if (uiState.errors.isEmpty()) emptyMap() else baru.cekInput(), pesanError = null)
     }
 
+    fun hapusPesan() {
+        uiState = uiState.copy(pesanError = null)
+    }
+
     fun simpan(onBerhasil: () -> Unit) {
         val errors = uiState.cekInput()
         if (errors.isNotEmpty()) {
@@ -68,7 +72,7 @@ class FormCatatanViewModel(
         }
 
         viewModelScope.launch {
-            uiState = uiState.copy(sedangProses = true)
+            uiState = uiState.copy(sedangProses = true, pesanError = null)
             try {
                 if (isBaru) repositoryCatatan.tambahCatatan(uiState.toCatatanRequest(isBaru = true))
                 else repositoryCatatan.editCatatan(idCatatan, uiState.toCatatanRequest(isBaru = false))
