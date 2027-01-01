@@ -93,8 +93,10 @@ class KatalogViewModel(private val repositoryKomponen: RepositoryKomponen) : Vie
                 val hasil = repositoryKomponen.getKomponen(
                     kataKunci.ifBlank { null }, kategori, jenis, urutan, sekarang.halaman + 1
                 )
+                // distinctBy: komponen yang sama bisa terkirim lagi jika katalog berubah di antara dua halaman
+                val gabungan = (sekarang.komponen + hasil.data).distinctBy { it.id }
                 statusUi = StatusUi.Success(
-                    DaftarKomponen(sekarang.komponen + hasil.data, sekarang.halaman + 1, hasil.pagination?.totalPages ?: 1)
+                    DaftarKomponen(gabungan, sekarang.halaman + 1, hasil.pagination?.totalPages ?: 1)
                 )
             } catch (e: Exception) {
                 statusUi = StatusUi.Error(ambilPesanError(e))
