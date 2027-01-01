@@ -21,8 +21,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.rigplanner_finalproject.R
 import com.example.rigplanner_finalproject.uicontroller.route.auth.DestinasiRegister
 import com.example.rigplanner_finalproject.view.KolomTeks
-import com.example.rigplanner_finalproject.view.PesanGalatForm
 import com.example.rigplanner_finalproject.view.RigTopAppBar
+import com.example.rigplanner_finalproject.view.SnackbarGalatForm
 import com.example.rigplanner_finalproject.viewmodel.BatasInput
 import com.example.rigplanner_finalproject.viewmodel.PenyediaViewModel
 import com.example.rigplanner_finalproject.viewmodel.auth.RegisterViewModel
@@ -43,7 +43,8 @@ fun HalamanRegister(
                 canNavigateBack = true,
                 navigateUp = navigateBack
             )
-        }
+        },
+        snackbarHost = { SnackbarGalatForm(ui.pesanError, ui.errors, viewModel::hapusPesan) }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -79,8 +80,6 @@ fun HalamanRegister(
                 label = "Konfirmasi password",
                 error = ui.errors["confirmPassword"]
             )
-
-            PesanGalatForm(ui.pesanError, ui.errors)
 
             Button(
                 onClick = viewModel::register,

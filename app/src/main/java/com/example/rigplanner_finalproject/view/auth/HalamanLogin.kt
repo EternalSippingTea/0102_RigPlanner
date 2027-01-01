@@ -31,7 +31,7 @@ import com.example.rigplanner_finalproject.ui.theme.Emas
 import com.example.rigplanner_finalproject.ui.theme.Navy
 import com.example.rigplanner_finalproject.view.KartuRig
 import com.example.rigplanner_finalproject.view.KolomTeks
-import com.example.rigplanner_finalproject.view.PesanGalatForm
+import com.example.rigplanner_finalproject.view.SnackbarGalatForm
 import com.example.rigplanner_finalproject.viewmodel.PenyediaViewModel
 import com.example.rigplanner_finalproject.viewmodel.auth.LoginViewModel
 
@@ -44,7 +44,12 @@ fun HalamanLogin(
     val ui = viewModel.uiState
     val sesiBerakhir by viewModel.sesiBerakhir.collectAsState()
 
-    Scaffold(modifier = modifier, containerColor = Navy, contentColor = Color.White) { innerPadding ->
+    Scaffold(
+        modifier = modifier,
+        snackbarHost = { SnackbarGalatForm(ui.pesanError, ui.errors, viewModel::hapusPesan) },
+        containerColor = Navy,
+        contentColor = Color.White
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -84,8 +89,6 @@ fun HalamanLogin(
                     label = "Password",
                     error = ui.errors["password"]
                 )
-
-                PesanGalatForm(ui.pesanError, ui.errors)
 
                 Button(
                     onClick = viewModel::login,
