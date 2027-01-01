@@ -9,6 +9,7 @@ import com.example.rigplanner_finalproject.modeldata.IsiBerkas
 import com.example.rigplanner_finalproject.modeldata.Prioritas
 import com.example.rigplanner_finalproject.modeldata.Tujuan
 import com.example.rigplanner_finalproject.modeldata.formatRupiah
+import com.example.rigplanner_finalproject.modeldata.labelStatus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -122,7 +123,8 @@ class LokalRepositoryFile(context: Context, private val emailAktif: Flow<String>
         barisCsv(emptyList())
         barisCsv(listOf("Konfigurasi", d.name))
         barisCsv(listOf("Tujuan", Tujuan.label(d.purpose)))
-        d.summary.rules.forEach { barisCsv(listOf(it.code, it.title, it.status, it.message)) }
+        barisCsv(listOf("Kompatibilitas", labelStatus(d.summary.compatibilityStatus)))
+        d.summary.rules.forEach { barisCsv(listOf(it.code, it.title, labelStatus(it.status), it.message)) }
     }
 
     private fun txtKonfigurasi(d: DetailKonfigurasi): String = buildString {
@@ -141,8 +143,11 @@ class LokalRepositoryFile(context: Context, private val emailAktif: Flow<String>
         appendLine("Total biaya : ${formatRupiah(d.summary.totalPrice)}")
         appendLine("Status      : ${d.summary.budgetMessage}")
         appendLine()
-        appendLine("KOMPATIBILITAS")
-        d.summary.rules.forEach { appendLine("- ${it.code} ${it.title}: ${it.message}") }
+        appendLine("KOMPATIBILITAS: ${labelStatus(d.summary.compatibilityStatus)}")
+        d.summary.rules.forEach {
+            appendLine("- ${it.code} ${it.title}: ${labelStatus(it.status)}")
+            appendLine("  ${it.message}")
+        }
         appendLine()
         appendLine(d.summary.disclaimer)
     }
