@@ -67,7 +67,7 @@ fun HalamanDaftarCatatan(
             )
         },
         floatingActionButton = {
-            TombolTambah("Tambah catatan", onClick = { navigateToTambah(viewModel.idKonfigurasi ?: -1) })
+            TombolTambah("Tambah Catatan", onClick = { navigateToTambah(viewModel.idKonfigurasi ?: -1) })
         }
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding).padding(horizontal = 16.dp)) {
