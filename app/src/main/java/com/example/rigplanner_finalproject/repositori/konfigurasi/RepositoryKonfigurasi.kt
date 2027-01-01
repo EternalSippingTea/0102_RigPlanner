@@ -11,7 +11,7 @@ import com.example.rigplanner_finalproject.modeldata.KonfigurasiRequest
 interface RepositoryKonfigurasi {
     suspend fun getKonfigurasi(q: String?, purpose: String?): List<DataKonfigurasi>
     suspend fun getDetailKonfigurasi(id: Int): DetailKonfigurasi
-    suspend fun tambahKonfigurasi(request: KonfigurasiRequest)
+    suspend fun tambahKonfigurasi(request: KonfigurasiRequest): DataKonfigurasi
     suspend fun editKonfigurasi(id: Int, request: KonfigurasiRequest)
     suspend fun hapusKonfigurasi(id: Int)
 
@@ -30,9 +30,8 @@ class JaringanRepositoryKonfigurasi(
 
     override suspend fun getDetailKonfigurasi(id: Int) = serviceApi.getDetailKonfigurasi(id).data
 
-    override suspend fun tambahKonfigurasi(request: KonfigurasiRequest) {
-        serviceApi.tambahKonfigurasi(request)
-    }
+    override suspend fun tambahKonfigurasi(request: KonfigurasiRequest) =
+        serviceApi.tambahKonfigurasi(request).data
 
     override suspend fun editKonfigurasi(id: Int, request: KonfigurasiRequest) {
         serviceApi.editKonfigurasi(id, request)

@@ -10,6 +10,7 @@ interface RepositoryAuth {
     val refreshToken: Flow<String>
     val nama: Flow<String>
     val email: Flow<String>
+    val sesiBerakhir: Flow<Boolean>
     suspend fun register(request: RegisterRequest)
     suspend fun login(email: String, password: String)
     suspend fun getProfil(): DataUser
@@ -24,6 +25,7 @@ class JaringanRepositoryAuth(
     override val refreshToken: Flow<String> = tokenManager.refreshToken
     override val nama: Flow<String> = tokenManager.nama
     override val email: Flow<String> = tokenManager.email
+    override val sesiBerakhir: Flow<Boolean> = tokenManager.sesiBerakhir
 
     override suspend fun register(request: RegisterRequest) {
         serviceApi.register(request)
