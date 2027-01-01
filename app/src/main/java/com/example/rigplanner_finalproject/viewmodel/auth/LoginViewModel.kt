@@ -31,6 +31,10 @@ class LoginViewModel(private val repositoryAuth: RepositoryAuth) : ViewModel() {
         uiState = baru.copy(errors = if (uiState.errors.isEmpty()) emptyMap() else baru.cekInput(), pesanError = null)
     }
 
+    fun hapusPesan() {
+        uiState = uiState.copy(pesanError = null)
+    }
+
     // Jika berhasil, token tersimpan dan SessionViewModel otomatis membuka Beranda
     fun login() {
         val errors = uiState.cekInput()
@@ -40,7 +44,7 @@ class LoginViewModel(private val repositoryAuth: RepositoryAuth) : ViewModel() {
         }
 
         viewModelScope.launch {
-            uiState = uiState.copy(sedangProses = true)
+            uiState = uiState.copy(sedangProses = true, pesanError = null)
             try {
                 repositoryAuth.login(uiState.email.trim(), uiState.password)
             } catch (e: Exception) {

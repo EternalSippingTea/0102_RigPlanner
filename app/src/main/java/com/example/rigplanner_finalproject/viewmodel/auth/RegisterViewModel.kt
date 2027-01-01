@@ -22,6 +22,10 @@ class RegisterViewModel(private val repositoryAuth: RepositoryAuth) : ViewModel(
         uiState = baru.copy(errors = if (uiState.errors.isEmpty()) emptyMap() else baru.cekInput(), pesanError = null)
     }
 
+    fun hapusPesan() {
+        uiState = uiState.copy(pesanError = null)
+    }
+
     fun register() {
         val errors = uiState.cekInput()
         if (errors.isNotEmpty()) {
@@ -30,7 +34,7 @@ class RegisterViewModel(private val repositoryAuth: RepositoryAuth) : ViewModel(
         }
 
         viewModelScope.launch {
-            uiState = uiState.copy(sedangProses = true)
+            uiState = uiState.copy(sedangProses = true, pesanError = null)
             uiState = try {
                 repositoryAuth.register(uiState.toRegisterRequest())
                 uiState.copy(sedangProses = false, berhasil = true)
