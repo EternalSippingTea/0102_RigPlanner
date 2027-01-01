@@ -14,6 +14,8 @@ import com.example.rigplanner_finalproject.repositori.konfigurasi.RepositoryKonf
 import com.example.rigplanner_finalproject.uicontroller.route.konfigurasi.DestinasiDetailKonfigurasi
 import com.example.rigplanner_finalproject.viewmodel.StatusUi
 import com.example.rigplanner_finalproject.viewmodel.ambilPesanError
+import com.example.rigplanner_finalproject.viewmodel.ambilPesanErrorEkspor
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -38,8 +40,10 @@ class DetailKonfigurasiViewModel(
     var pesan by mutableStateOf<String?>(null)
         private set
 
-    // Pencarian komponen terpasang (REQ-38). null = tidak sedang mencari
+    // Pencarian dan filter kategori komponen terpasang (REQ-38). hasilCariItem null = tidak sedang mencari
     var kataKunciItem by mutableStateOf("")
+        private set
+    var kategoriItem by mutableStateOf<String?>(null)
         private set
     var hasilCariItem by mutableStateOf<List<ItemKonfigurasi>?>(null)
         private set
@@ -54,13 +58,17 @@ class DetailKonfigurasiViewModel(
             } catch (e: Exception) {
                 StatusUi.Error(ambilPesanError(e))
             }
+            // Hasil pencarian ikut diperbarui, misalnya setelah komponen diganti
+            if (statusUi is StatusUi.Success && sedangMencari()) cariItem()
         }
     }
+
+    private fun sedangMencari() = kataKunciItem.isNotBlank() || kategoriItem != null
 
     // Muat ulang tanpa menampilkan layar "memuat" (setelah ubah jumlah / lepas komponen)
     private suspend fun segarkan() {
         statusUi = StatusUi.Success(repositoryKonfigurasi.getDetailKonfigurasi(idKonfigurasi))
-        if (kataKunciItem.isNotBlank()) cariItem()
+        if (sedangMencari()) cariItem()
     }
 
     fun hapusPesan() {
@@ -69,20 +77,31 @@ class DetailKonfigurasiViewModel(
 
     fun updateKataKunciItem(kata: String) {
         kataKunciItem = kata
+        mulaiCari(jeda = 400)
+    }
+
+    fun updateKategoriItem(kategori: String?) {
+        kategoriItem = kategori
+        mulaiCari(jeda = 0)
+    }
+
+    private fun mulaiCari(jeda: Long) {
         jobCari?.cancel()
-        if (kata.isBlank()) {
+        if (!sedangMencari()) {
             hasilCariItem = null
             return
         }
         jobCari = viewModelScope.launch {
-            delay(400)
+            delay(jeda)
             cariItem()
         }
     }
 
     private suspend fun cariItem() {
         try {
-            hasilCariItem = repositoryKonfigurasi.getItem(idKonfigurasi, kataKunciItem, null)
+            hasilCariItem = repositoryKonfigurasi.getItem(idKonfigurasi, kataKunciItem.ifBlank { null }, kategoriItem)
+        } catch (e: CancellationException) {
+            throw e // pencarian diganti yang baru, bukan galat
         } catch (e: Exception) {
             pesan = ambilPesanError(e)
         }
@@ -132,7 +151,7 @@ class DetailKonfigurasiViewModel(
                 val berkas = repositoryFile.eksporKonfigurasi(detail, format)
                 "Berhasil disimpan: ${berkas.name}\nLokasi: ${berkas.parent}"
             } catch (e: Exception) {
-                "Ekspor gagal: ${ambilPesanError(e)}"
+                "Ekspor gagal: ${ambilPesanErrorEkspor(e)}"
             }
         }
     }

@@ -45,7 +45,8 @@ class FormKonfigurasiViewModel(
         uiState = baru.copy(errors = if (uiState.errors.isEmpty()) emptyMap() else baru.cekInput(), pesanError = null)
     }
 
-    fun simpan(onBerhasil: () -> Unit) {
+    // Konfigurasi baru langsung dibuka detailnya (3.3.2), sedangkan ubah kembali ke halaman sebelumnya
+    fun simpan(onDibuat: (idBaru: Int) -> Unit, onDiubah: () -> Unit) {
         val errors = uiState.cekInput()
         if (errors.isNotEmpty()) {
             uiState = uiState.copy(errors = errors)
@@ -55,9 +56,12 @@ class FormKonfigurasiViewModel(
         viewModelScope.launch {
             uiState = uiState.copy(sedangProses = true)
             try {
-                if (isBaru) repositoryKonfigurasi.tambahKonfigurasi(uiState.toKonfigurasiRequest())
-                else repositoryKonfigurasi.editKonfigurasi(idKonfigurasi, uiState.toKonfigurasiRequest())
-                onBerhasil()
+                if (isBaru) {
+                    onDibuat(repositoryKonfigurasi.tambahKonfigurasi(uiState.toKonfigurasiRequest()).id)
+                } else {
+                    repositoryKonfigurasi.editKonfigurasi(idKonfigurasi, uiState.toKonfigurasiRequest())
+                    onDiubah()
+                }
             } catch (e: Exception) {
                 // Nama duplikat (409) tampil di bawah kolom nama
                 uiState = uiState.copy(sedangProses = false, errors = ambilErrorKolom(e), pesanError = ambilPesanError(e))
