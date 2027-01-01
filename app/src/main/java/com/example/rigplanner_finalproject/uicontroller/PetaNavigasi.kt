@@ -51,6 +51,7 @@ import com.example.rigplanner_finalproject.uicontroller.route.profil.DestinasiPr
 import com.example.rigplanner_finalproject.uicontroller.route.wishlist.DestinasiDaftarWishlist
 import com.example.rigplanner_finalproject.uicontroller.route.wishlist.DestinasiDetailWishlist
 import com.example.rigplanner_finalproject.uicontroller.route.wishlist.DestinasiFormWishlist
+import com.example.rigplanner_finalproject.uicontroller.route.wishlist.DestinasiPilihKomponenWishlist
 import com.example.rigplanner_finalproject.view.LoadingScreen
 import com.example.rigplanner_finalproject.view.auth.HalamanLogin
 import com.example.rigplanner_finalproject.view.auth.HalamanRegister
@@ -179,7 +180,8 @@ fun HostNavigasi(
         composable(DestinasiDaftarWishlist.route) {
             HalamanDaftarWishlist(
                 bottomBar = bottomBar,
-                navigateToDetail = { navController.navigate("${DestinasiDetailWishlist.route}/$it") }
+                navigateToDetail = { navController.navigate("${DestinasiDetailWishlist.route}/$it") },
+                navigateToTambah = { navController.navigate(DestinasiPilihKomponenWishlist.route) }
             )
         }
         composable(DestinasiProfil.route) {
@@ -232,7 +234,15 @@ fun HostNavigasi(
             route = DestinasiFormKonfigurasi.routeWithArgs,
             arguments = listOf(navArgument(DestinasiFormKonfigurasi.idArg) { type = NavType.IntType; defaultValue = -1 })
         ) {
-            HalamanFormKonfigurasi(navigateBack = kembali)
+            HalamanFormKonfigurasi(
+                navigateBack = kembali,
+                navigateToDetail = {
+                    // Formulir dilepas, supaya tombol kembali dari detail tidak membuka formulir lagi
+                    navController.navigate("${DestinasiDetailKonfigurasi.route}/$it") {
+                        popUpTo(DestinasiFormKonfigurasi.routeWithArgs) { inclusive = true }
+                    }
+                }
+            )
         }
         composable(
             route = DestinasiPilihKomponen.routeWithArgs,
@@ -246,6 +256,17 @@ fun HostNavigasi(
         }
 
         // ===== Wishlist =====
+        composable(DestinasiPilihKomponenWishlist.route) {
+            HalamanKatalog(
+                bottomBar = {},
+                navigateToDetail = {
+                    navController.navigate("${DestinasiFormWishlist.route}?${DestinasiFormWishlist.idKomponenArg}=$it")
+                },
+                navigateToTambah = { navController.navigate(DestinasiFormKomponen.route) },
+                judul = stringResource(DestinasiPilihKomponenWishlist.titleRes),
+                navigateBack = kembali
+            )
+        }
         composable(
             route = DestinasiDetailWishlist.routeWithArgs,
             arguments = listOf(navArgument(DestinasiDetailWishlist.idArg) { type = NavType.IntType })
@@ -262,7 +283,14 @@ fun HostNavigasi(
                 navArgument(DestinasiFormWishlist.idKomponenArg) { type = NavType.IntType; defaultValue = -1 }
             )
         ) {
-            HalamanFormWishlist(navigateBack = kembali)
+            HalamanFormWishlist(
+                navigateBack = kembali,
+                onTersimpan = {
+                    // Dari menu Wishlist: lewati halaman pilih komponen dan kembali ke daftar
+                    val dariMenuWishlist = navController.popBackStack(DestinasiPilihKomponenWishlist.route, inclusive = true)
+                    if (!dariMenuWishlist) navController.navigateUp()
+                }
+            )
         }
 
         // ===== Catatan =====
