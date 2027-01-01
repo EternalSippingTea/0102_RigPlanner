@@ -20,7 +20,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.rigplanner_finalproject.R
 import com.example.rigplanner_finalproject.modeldata.Prioritas
 import com.example.rigplanner_finalproject.modeldata.formatRupiah
+import com.example.rigplanner_finalproject.view.BarisInfo
+import com.example.rigplanner_finalproject.view.KartuRig
 import com.example.rigplanner_finalproject.view.KolomTeks
+import com.example.rigplanner_finalproject.view.PesanGalatForm
 import com.example.rigplanner_finalproject.view.PilihanDropdown
 import com.example.rigplanner_finalproject.view.RigTopAppBar
 import com.example.rigplanner_finalproject.viewmodel.BatasInput
@@ -30,6 +33,7 @@ import com.example.rigplanner_finalproject.viewmodel.wishlist.FormWishlistViewMo
 @Composable
 fun HalamanFormWishlist(
     navigateBack: () -> Unit,
+    onTersimpan: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: FormWishlistViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -53,8 +57,14 @@ fun HalamanFormWishlist(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(ui.namaKomponen, style = MaterialTheme.typography.titleLarge)
-            Text("Harga katalog: ${formatRupiah(ui.hargaKatalog)}", modifier = Modifier.padding(bottom = 8.dp))
+            KartuRig(modifier = Modifier.padding(bottom = 8.dp)) {
+                Text(ui.namaKomponen, style = MaterialTheme.typography.titleMedium)
+                BarisInfo("Harga katalog", formatRupiah(ui.hargaKatalog))
+                // Misalnya komponen ini sudah ada di wishlist
+                ui.errors["component_id"]?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                }
+            }
 
             KolomTeks(
                 ui.targetPrice,
@@ -74,16 +84,16 @@ fun HalamanFormWishlist(
                 ui.notes,
                 { viewModel.updateUiState(ui.copy(notes = it)) },
                 "Catatan (opsional)",
-                error = ui.errors["notes"] ?: ui.errors["component_id"],
+                error = ui.errors["notes"],
                 maks = BatasInput.CATATAN_WISHLIST,
                 singleLine = false,
                 minLines = 3
             )
 
-            ui.pesanError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            PesanGalatForm(ui.pesanError, ui.errors)
 
             Button(
-                onClick = { viewModel.simpan(onBerhasil = navigateBack) },
+                onClick = { viewModel.simpan(onBerhasil = onTersimpan) },
                 enabled = !ui.sedangProses && ui.componentId != null,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
             ) {
