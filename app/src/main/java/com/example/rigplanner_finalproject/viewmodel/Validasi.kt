@@ -83,7 +83,7 @@ private fun cekSpesifikasi(field: FieldSpesifikasi, nilai: String): String? = wh
         if (nilai in field.pilihan) null else "Harus salah satu dari: ${field.pilihan.joinToString()}."
     field.isAngka -> when {
         semuaAngka(nilai) && nilai.toIntOrNull() == null -> "Angka terlalu besar."
-        (nilai.toIntOrNull() ?: 0) <= 0 -> "Harus berupa angka lebih dari 0."
+        (nilai.toIntOrNull() ?: 0) <= 0 -> "Harus berupa bilangan bulat lebih dari 0."
         else -> null
     }
     // Backend menghapus spasi sebelum menghitung panjang socket

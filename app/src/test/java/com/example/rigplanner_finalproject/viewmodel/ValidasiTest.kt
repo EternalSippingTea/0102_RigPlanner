@@ -89,8 +89,8 @@ class ValidasiTest {
     @Test
     fun spesifikasiSalahDitolak() {
         fun pesan(socket: String, tdp: String) = cpu.copy(specs = mapOf("socket" to socket, "tdp_watt" to tdp)).cekInput()
-        assertEquals("Harus berupa angka lebih dari 0.", pesan("AM5", "0")["specs.tdp_watt"])
-        assertEquals("Harus berupa angka lebih dari 0.", pesan("AM5", "abc")["specs.tdp_watt"])
+        assertEquals("Harus berupa bilangan bulat lebih dari 0.", pesan("AM5", "0")["specs.tdp_watt"])
+        assertEquals("Harus berupa bilangan bulat lebih dari 0.", pesan("AM5", "abc")["specs.tdp_watt"])
         assertEquals("Angka terlalu besar.", pesan("AM5", "99999999999")["specs.tdp_watt"])
         assertEquals("Maksimal 50 karakter.", pesan("x".repeat(51), "65")["specs.socket"])
         val ram = cpu.copy(category = "RAM", specs = mapOf("ram_type" to "DDR3", "capacity_gb" to "16"))
