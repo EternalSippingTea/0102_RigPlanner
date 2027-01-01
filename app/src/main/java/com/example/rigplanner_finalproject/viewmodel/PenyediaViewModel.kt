@@ -68,7 +68,10 @@ object PenyediaViewModel {
         }
 
         // ===== Catatan =====
-        initializer { DaftarCatatanViewModel(createSavedStateHandle(), aplikasiRigPlanner().container.repositoryCatatan) }
+        initializer {
+            val c = aplikasiRigPlanner().container
+            DaftarCatatanViewModel(createSavedStateHandle(), c.repositoryCatatan, c.repositoryKonfigurasi)
+        }
         initializer { DetailCatatanViewModel(createSavedStateHandle(), aplikasiRigPlanner().container.repositoryCatatan) }
         initializer {
             val c = aplikasiRigPlanner().container
