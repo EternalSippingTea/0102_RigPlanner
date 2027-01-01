@@ -11,6 +11,7 @@ import com.example.rigplanner_finalproject.repositori.file.RepositoryFile
 import com.example.rigplanner_finalproject.repositori.wishlist.RepositoryWishlist
 import com.example.rigplanner_finalproject.viewmodel.StatusUi
 import com.example.rigplanner_finalproject.viewmodel.ambilPesanError
+import com.example.rigplanner_finalproject.viewmodel.ambilPesanErrorEkspor
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -72,12 +73,16 @@ class DaftarWishlistViewModel(
     // Ekspor daftar yang sedang tampil
     fun ekspor(format: FormatEkspor) {
         val daftar = (statusUi as? StatusUi.Success)?.data ?: return
+        if (daftar.isEmpty()) {
+            pesan = "Tidak ada wishlist untuk diekspor."
+            return
+        }
         viewModelScope.launch {
             pesan = try {
                 val berkas = repositoryFile.eksporWishlist(daftar, format)
                 "Berhasil disimpan: ${berkas.name}\nLokasi: ${berkas.parent}"
             } catch (e: Exception) {
-                "Ekspor gagal: ${ambilPesanError(e)}"
+                "Ekspor gagal: ${ambilPesanErrorEkspor(e)}"
             }
         }
     }
