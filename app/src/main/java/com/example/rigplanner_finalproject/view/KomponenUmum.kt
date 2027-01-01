@@ -38,8 +38,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -73,6 +73,7 @@ import com.example.rigplanner_finalproject.ui.theme.Emas
 import com.example.rigplanner_finalproject.ui.theme.Navy
 import com.example.rigplanner_finalproject.ui.theme.Oranye
 import com.example.rigplanner_finalproject.ui.theme.OranyeTerang
+import com.example.rigplanner_finalproject.modeldata.labelStatus
 import com.example.rigplanner_finalproject.viewmodel.StatusUi
 
 // ===== Kondisi layar daftar: memuat, kosong, galat (Bab 4) =====
@@ -369,12 +370,16 @@ fun LabelKecil(teks: String) {
 // Ruang kosong di bawah daftar, supaya kartu terakhir tidak tertutup tombol +
 val JarakDaftar = PaddingValues(top = 8.dp, bottom = 88.dp)
 
-// Tombol + berwarna emas pada setiap daftar
+// Tombol tambah berwarna emas pada setiap daftar
 @Composable
-fun TombolTambah(deskripsi: String, onClick: () -> Unit) {
-    FloatingActionButton(onClick = onClick, containerColor = Emas, contentColor = Navy) {
-        Icon(Icons.Default.Add, contentDescription = deskripsi)
-    }
+fun TombolTambah(label: String, onClick: () -> Unit) {
+    ExtendedFloatingActionButton(
+        text = { Text(label) },
+        icon = { Icon(Icons.Default.Add, contentDescription = label) },
+        onClick = onClick,
+        containerColor = Emas,
+        contentColor = Navy
+    )
 }
 
 // ===== Penanda status: teks + ikon, bukan hanya warna (REQ-48) =====
@@ -403,16 +408,4 @@ fun PenandaWarna(teks: String, ikon: ImageVector, warna: Color, modifier: Modifi
             Text(teks, color = warna, style = MaterialTheme.typography.labelMedium)
         }
     }
-}
-
-fun labelStatus(status: String): String = when (status) {
-    "COCOK" -> "Cocok"
-    "TIDAK_COCOK" -> "Tidak Cocok"
-    "PERINGATAN" -> "Peringatan"
-    "BELUM_DAPAT_DIPERIKSA" -> "Belum dapat diperiksa"
-    "KOMPATIBEL" -> "Kompatibel"
-    "ADA_MASALAH" -> "Ada Masalah"
-    "SESUAI_ANGGARAN" -> "Sesuai Anggaran"
-    "MELEBIHI_ANGGARAN" -> "Melebihi Anggaran"
-    else -> status
 }

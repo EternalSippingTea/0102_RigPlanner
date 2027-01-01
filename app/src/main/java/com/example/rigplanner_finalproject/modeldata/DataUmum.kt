@@ -54,4 +54,17 @@ enum class Tujuan(val label: String) {
     }
 }
 
+// Kode status dari backend -> teks yang tampil di layar dan di berkas ekspor
+fun labelStatus(status: String): String = when (status) {
+    "COCOK" -> "Cocok"
+    "TIDAK_COCOK" -> "Tidak Cocok"
+    "PERINGATAN" -> "Peringatan"
+    "BELUM_DAPAT_DIPERIKSA" -> "Belum dapat diperiksa"
+    "KOMPATIBEL" -> "Kompatibel"
+    "ADA_MASALAH" -> "Ada Masalah"
+    "SESUAI_ANGGARAN" -> "Sesuai Anggaran"
+    "MELEBIHI_ANGGARAN" -> "Melebihi Anggaran"
+    else -> status
+}
+
 val DAFTAR_KATEGORI = listOf("CPU", "Motherboard", "RAM", "GPU", "Storage", "PSU", "Case", "CPU Cooler")
