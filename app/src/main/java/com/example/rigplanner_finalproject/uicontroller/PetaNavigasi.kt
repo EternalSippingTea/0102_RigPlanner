@@ -227,7 +227,8 @@ fun HostNavigasi(
                 },
                 navigateToTambahCatatan = {
                     navController.navigate("${DestinasiFormCatatan.route}?${DestinasiFormCatatan.idKonfigurasiArg}=$it")
-                }
+                },
+                navigateToDetailCatatan = { navController.navigate("${DestinasiDetailCatatan.route}/$it") }
             )
         }
         composable(
