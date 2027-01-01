@@ -10,11 +10,17 @@ import com.example.rigplanner_finalproject.repositori.auth.RepositoryAuth
 import com.example.rigplanner_finalproject.viewmodel.ambilErrorKolom
 import com.example.rigplanner_finalproject.viewmodel.ambilPesanError
 import com.example.rigplanner_finalproject.viewmodel.cekInput
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class LoginViewModel(private val repositoryAuth: RepositoryAuth) : ViewModel() {
     var uiState by mutableStateOf(UIStateLogin())
         private set
+
+    val sesiBerakhir: StateFlow<Boolean> = repositoryAuth.sesiBerakhir
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     fun updateEmail(email: String) = updateUiState(uiState.copy(email = email))
 

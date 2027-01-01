@@ -12,6 +12,7 @@ import com.example.rigplanner_finalproject.repositori.wishlist.RepositoryWishlis
 import com.example.rigplanner_finalproject.viewmodel.StatusUi
 import com.example.rigplanner_finalproject.viewmodel.ambilPesanError
 import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -41,13 +42,16 @@ class BerandaViewModel(
         viewModelScope.launch {
             statusUi = StatusUi.Loading
             statusUi = try {
-                // Tiga permintaan dijalankan bersamaan
-                val konfigurasi = async { repositoryKonfigurasi.getKonfigurasi(null, null) }
-                val wishlist = async { repositoryWishlist.getWishlist(null, null, null) }
-                val catatan = async { repositoryCatatan.getCatatan(null, "undone", null, null) }
-                StatusUi.Success(
-                    RingkasanBeranda(konfigurasi.await().size, wishlist.await().size, catatan.await().size)
-                )
+                // Tiga permintaan dijalankan bersamaan. coroutineScope meneruskan galat dari async
+                // ke catch di bawah, supaya aplikasi tidak crash saat backend mati (NFR-19)
+                coroutineScope {
+                    val konfigurasi = async { repositoryKonfigurasi.getKonfigurasi(null, null) }
+                    val wishlist = async { repositoryWishlist.getWishlist(null, null, null) }
+                    val catatan = async { repositoryCatatan.getCatatan(null, "undone", null, null) }
+                    StatusUi.Success(
+                        RingkasanBeranda(konfigurasi.await().size, wishlist.await().size, catatan.await().size)
+                    )
+                }
             } catch (e: Exception) {
                 StatusUi.Error(ambilPesanError(e))
             }
