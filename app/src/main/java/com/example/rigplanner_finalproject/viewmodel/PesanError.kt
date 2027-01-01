@@ -1,6 +1,7 @@
 package com.example.rigplanner_finalproject.viewmodel
 
 import com.example.rigplanner_finalproject.modeldata.ErrorResponse
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import retrofit2.HttpException
 import java.io.IOException
@@ -24,14 +25,17 @@ private fun bacaErrorResponse(e: HttpException): ErrorResponse? = try {
  * Pesan galat singkat dalam Bahasa Indonesia untuk snackbar / teks galat.
  * - HttpException          : backend membalas galat, ambil pesannya
  * - IOException            : HP tidak bisa terhubung ke server
- * - IllegalArgumentException: galat validasi lokal (misalnya berkas tidak valid)
+ * - SerializationException : jawaban server bukan JSON yang dikenal. Harus dicek sebelum
+ *                            IllegalArgumentException karena merupakan turunannya
+ * - IllegalArgumentException / IllegalStateException: pesan dari aplikasi sendiri (misalnya berkas tidak valid)
  */
 fun ambilPesanError(e: Exception): String = when (e) {
     is HttpException -> bacaErrorResponse(e)?.message?.takeIf { it.isNotBlank() }
         ?: "Terjadi galat pada server (${e.code()})."
     is IOException -> "Tidak dapat terhubung ke server. Pastikan backend berjalan."
-    is IllegalArgumentException -> e.message ?: "Data tidak valid."
-    else -> e.message ?: "Terjadi galat."
+    is SerializationException -> "Jawaban server tidak dapat dibaca. Coba lagi."
+    is IllegalArgumentException, is IllegalStateException -> e.message ?: "Data tidak valid."
+    else -> "Terjadi galat. Coba lagi."
 }
 
 // REQ-69: saat ekspor, IOException berasal dari penyimpanan HP, bukan dari jaringan

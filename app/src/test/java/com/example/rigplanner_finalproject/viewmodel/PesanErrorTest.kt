@@ -1,8 +1,11 @@
 package com.example.rigplanner_finalproject.viewmodel
 
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Test
 import retrofit2.HttpException
 import retrofit2.Response
@@ -44,6 +47,15 @@ class PesanErrorTest {
             ambilPesanErrorEkspor(IOException("ENOSPC"))
         )
         assertEquals("Tidak dapat terhubung ke server. Pastikan backend berjalan.", ambilPesanError(IOException()))
+    }
+
+    // 6.3: pesan bawaan library berbahasa Inggris tidak boleh sampai ke layar
+    @Test
+    fun jawabanServerRusakMemakaiBahasaIndonesia() {
+        val rusak = assertThrows(SerializationException::class.java) { Json.decodeFromString<List<Int>>("<html>") }
+        assertEquals("Jawaban server tidak dapat dibaca. Coba lagi.", ambilPesanError(rusak))
+        assertEquals("Terjadi galat. Coba lagi.", ambilPesanError(NullPointerException("Parameter is null")))
+        assertEquals("Berkas tidak ditemukan.", ambilPesanError(IllegalArgumentException("Berkas tidak ditemukan.")))
     }
 
     @Test
