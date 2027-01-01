@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import com.example.rigplanner_finalproject.view.warnaKolom
 
 // Input password yang bisa disembunyikan / ditampilkan (Bab 4)
 @Composable
@@ -39,6 +40,7 @@ fun KolomPassword(
         singleLine = true,
         visualTransformation = if (terlihat) VisualTransformation.None else PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+        colors = warnaKolom(),
         trailingIcon = {
             IconButton(onClick = { terlihat = !terlihat }) {
                 Icon(
