@@ -44,7 +44,7 @@ fun HalamanBacaFile(
                 .padding(16.dp)
 
             when (isi) {
-                is IsiBerkas.Teks -> Text(isi.isi, fontFamily = FontFamily.Monospace, modifier = gulir)
+                is IsiBerkas.Teks -> Text(isi.isi, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, modifier = gulir)
                 is IsiBerkas.Tabel -> Column(modifier = gulir) {
                     isi.baris.forEachIndexed { indeks, baris ->
                         Row {

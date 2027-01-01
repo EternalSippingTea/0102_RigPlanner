@@ -1,9 +1,10 @@
 package com.example.rigplanner_finalproject.view.file
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -11,10 +12,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.TableChart
-import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -33,9 +34,11 @@ import com.example.rigplanner_finalproject.modeldata.formatTanggal
 import com.example.rigplanner_finalproject.modeldata.formatUkuran
 import com.example.rigplanner_finalproject.uicontroller.route.file.DestinasiFileTersimpan
 import com.example.rigplanner_finalproject.view.EmptyScreen
+import com.example.rigplanner_finalproject.view.KartuRig
 import com.example.rigplanner_finalproject.view.KonfirmasiHapusDialog
 import com.example.rigplanner_finalproject.view.KontenStatus
 import com.example.rigplanner_finalproject.view.RigTopAppBar
+import com.example.rigplanner_finalproject.view.TeksKeterangan
 import com.example.rigplanner_finalproject.viewmodel.PenyediaViewModel
 import com.example.rigplanner_finalproject.viewmodel.file.FileTersimpanViewModel
 
@@ -71,19 +74,21 @@ fun HalamanFileTersimpan(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(daftar, key = { it.nama }) { berkas ->
-                        Card(onClick = { navigateToBaca(berkas.nama) }, modifier = Modifier.fillMaxWidth()) {
-                            ListItem(
-                                headlineContent = { Text(berkas.nama) },
-                                supportingContent = { Text("${berkas.jenis} · ${formatUkuran(berkas.ukuranByte)} · ${formatTanggal(berkas.tanggal)}") },
-                                leadingContent = {
-                                    Icon(if (berkas.jenis == "CSV") Icons.Default.TableChart else Icons.Default.Description, contentDescription = berkas.jenis)
-                                },
-                                trailingContent = {
-                                    IconButton(onClick = { berkasDihapus = berkas }) {
-                                        Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.hapus))
-                                    }
+                        KartuRig(onClick = { navigateToBaca(berkas.nama) }) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Icon(
+                                    if (berkas.jenis == "CSV") Icons.Default.TableChart else Icons.Default.Description,
+                                    contentDescription = berkas.jenis,
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(berkas.nama, style = MaterialTheme.typography.titleSmall)
+                                    TeksKeterangan("${berkas.jenis} · ${formatUkuran(berkas.ukuranByte)} · ${formatTanggal(berkas.tanggal)}")
                                 }
-                            )
+                                IconButton(onClick = { berkasDihapus = berkas }) {
+                                    Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.hapus))
+                                }
+                            }
                         }
                     }
                 }
