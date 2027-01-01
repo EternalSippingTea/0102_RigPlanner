@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -71,6 +72,7 @@ fun HalamanDetailKonfigurasi(
     navigateToPilihKomponen: (idKonfigurasi: Int, kategori: String, idItem: Int) -> Unit,
     navigateToCatatan: (Int) -> Unit,
     navigateToTambahCatatan: (Int) -> Unit,
+    navigateToDetailCatatan: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DetailKonfigurasiViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -177,7 +179,7 @@ fun HalamanDetailKonfigurasi(
                     if (detail.notes.isEmpty()) TeksKeterangan("Belum ada catatan.")
                 }
                 items(detail.notes, key = { "catatan-${it.id}" }) { catatan ->
-                    KartuRig {
+                    KartuRig(onClick = { navigateToDetailCatatan(catatan.id) }) {
                         Text(catatan.title, style = MaterialTheme.typography.titleSmall)
                         TeksKeterangan("Prioritas ${Prioritas.label(catatan.priority)} · " + if (catatan.isDone) "Selesai" else "Belum selesai")
                     }
@@ -271,7 +273,7 @@ private fun KartuSlot(
                     LabelKategori(kategori)
                     TeksKeterangan("Belum dipilih")
                 }
-                OutlinedButton(onClick = onPilih) { Text("Pilih") }
+                OutlinedButton(onClick = onPilih) { Text("Pilih Komponen") }
             }
         } else {
             LabelKategori(kategori)
@@ -290,9 +292,9 @@ private fun KartuSlot(
                     }
                 }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Subtotal ${formatRupiah(item.subtotal)}", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                TextButton(onClick = onPilih) { Text("Ganti") }
+            Text("Subtotal ${formatRupiah(item.subtotal)}", fontWeight = FontWeight.Bold)
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = onPilih) { Text("Ganti Komponen") }
                 TextButton(
                     onClick = onLepas,
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)

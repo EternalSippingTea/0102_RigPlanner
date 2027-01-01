@@ -51,7 +51,7 @@ fun HalamanDaftarKonfigurasi(
         topBar = { RigTopAppBar(title = stringResource(DestinasiDaftarKonfigurasi.titleRes), canNavigateBack = false) },
         bottomBar = bottomBar,
         floatingActionButton = {
-            TombolTambah("Buat konfigurasi", onClick = navigateToTambah)
+            TombolTambah("Buat Konfigurasi", onClick = navigateToTambah)
         }
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding).padding(horizontal = 16.dp)) {
