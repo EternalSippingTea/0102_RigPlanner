@@ -45,10 +45,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -152,11 +157,24 @@ fun warnaKolom() = OutlinedTextFieldDefaults.colors(
     unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
 )
 
-// Galat umum di atas tombol simpan. Tidak ditampilkan jika pesan yang sama sudah ada di bawah kolom
+// Snackbar galat jaringan atau server pada formulir (4.1), dipasang di snackbarHost milik Scaffold.
+// Tidak ditampilkan jika pesan yang sama sudah ada di bawah kolom
 @Composable
-fun PesanGalatForm(pesan: String?, errors: Map<String, String>) {
-    if (pesan != null && pesan !in errors.values) {
-        Text(pesan, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+fun SnackbarGalatForm(pesan: String?, errors: Map<String, String>, onSelesai: () -> Unit) {
+    val snackbar = remember { SnackbarHostState() }
+    LaunchedEffect(pesan) {
+        if (pesan != null) {
+            if (pesan !in errors.values) snackbar.showSnackbar(pesan, duration = SnackbarDuration.Long)
+            onSelesai()
+        }
+    }
+    // Warna galat, supaya tetap terlihat di latar navy halaman Login
+    SnackbarHost(snackbar) {
+        Snackbar(
+            snackbarData = it,
+            containerColor = MaterialTheme.colorScheme.errorContainer,
+            contentColor = MaterialTheme.colorScheme.onErrorContainer
+        )
     }
 }
 
