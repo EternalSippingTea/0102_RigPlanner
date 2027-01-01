@@ -143,10 +143,17 @@ class DetailKonfigurasiViewModel(
         }
     }
 
-    // REQ-64, REQ-69: ekspor ringkasan, lalu tampilkan nama dan lokasi berkas
+    // REQ-64, REQ-69: ambil data terbaru dari backend, tulis berkas, lalu tampilkan nama dan lokasinya
     fun ekspor(format: FormatEkspor) {
-        val detail = (statusUi as? StatusUi.Success)?.data ?: return
         viewModelScope.launch {
+            val detail = try {
+                repositoryKonfigurasi.getDetailKonfigurasi(idKonfigurasi)
+            } catch (e: Exception) {
+                pesan = "Ekspor gagal: ${ambilPesanError(e)}"
+                return@launch
+            }
+            statusUi = StatusUi.Success(detail)
+
             pesan = try {
                 val berkas = repositoryFile.eksporKonfigurasi(detail, format)
                 "Berhasil disimpan: ${berkas.name}\nLokasi: ${berkas.parent}"

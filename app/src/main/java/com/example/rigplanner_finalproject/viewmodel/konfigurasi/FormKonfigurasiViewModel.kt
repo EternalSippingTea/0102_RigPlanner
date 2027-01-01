@@ -45,6 +45,10 @@ class FormKonfigurasiViewModel(
         uiState = baru.copy(errors = if (uiState.errors.isEmpty()) emptyMap() else baru.cekInput(), pesanError = null)
     }
 
+    fun hapusPesan() {
+        uiState = uiState.copy(pesanError = null)
+    }
+
     // Konfigurasi baru langsung dibuka detailnya (3.3.2), sedangkan ubah kembali ke halaman sebelumnya
     fun simpan(onDibuat: (idBaru: Int) -> Unit, onDiubah: () -> Unit) {
         val errors = uiState.cekInput()
@@ -54,7 +58,7 @@ class FormKonfigurasiViewModel(
         }
 
         viewModelScope.launch {
-            uiState = uiState.copy(sedangProses = true)
+            uiState = uiState.copy(sedangProses = true, pesanError = null)
             try {
                 if (isBaru) {
                     onDibuat(repositoryKonfigurasi.tambahKonfigurasi(uiState.toKonfigurasiRequest()).id)
