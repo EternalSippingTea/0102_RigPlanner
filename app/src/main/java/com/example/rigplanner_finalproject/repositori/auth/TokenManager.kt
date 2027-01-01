@@ -3,6 +3,7 @@ package com.example.rigplanner_finalproject.repositori.auth
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -23,6 +24,7 @@ class TokenManager(private val context: Context) {
     private val keyRefreshToken = stringPreferencesKey("refresh_token")
     private val keyNama = stringPreferencesKey("nama")
     private val keyEmail = stringPreferencesKey("email")
+    private val keySesiBerakhir = booleanPreferencesKey("sesi_berakhir")
 
     // Refresh token kosong ("") artinya belum login / sesi sudah dihapus
     val refreshToken: Flow<String> = context.dataStore.data.map { it[keyRefreshToken] ?: "" }
@@ -30,6 +32,9 @@ class TokenManager(private val context: Context) {
     val nama: Flow<String> = context.dataStore.data.map { it[keyNama] ?: "" }
 
     val email: Flow<String> = context.dataStore.data.map { it[keyEmail] ?: "" }
+
+    // true = sesi dihapus karena refresh token ditolak, bukan karena logout
+    val sesiBerakhir: Flow<Boolean> = context.dataStore.data.map { it[keySesiBerakhir] ?: false }
 
     suspend fun ambilAccessToken(): String =
         context.dataStore.data.first()[keyAccessToken] ?: ""
@@ -42,10 +47,22 @@ class TokenManager(private val context: Context) {
             it[keyRefreshToken] = refreshToken
             it[keyNama] = nama
             it[keyEmail] = email
+            it.remove(keySesiBerakhir)
         }
     }
 
+    // Dipakai saat logout
     suspend fun hapusSesi() {
         context.dataStore.edit { it.clear() }
+    }
+
+    // Dipakai saat refresh token ditolak: Login menampilkan pesan sesi berakhir (REQ-09)
+    suspend fun akhiriSesi() {
+        context.dataStore.edit {
+            // Sudah kosong (misalnya baru saja logout), tidak perlu diubah lagi
+            if (it[keyRefreshToken].isNullOrBlank()) return@edit
+            it.clear()
+            it[keySesiBerakhir] = true
+        }
     }
 }

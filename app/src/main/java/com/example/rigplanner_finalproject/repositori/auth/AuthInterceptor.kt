@@ -38,7 +38,7 @@ class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
 /**
  * REQ-09: dipanggil OkHttp otomatis saat backend membalas 401.
  * Minta access token baru dengan refresh token, lalu ulangi permintaan semula.
- * Jika gagal, sesi dihapus -> SessionViewModel otomatis membuka halaman Login.
+ * Jika gagal, sesi dihapus -> SessionViewModel otomatis membuka halaman Login dengan pesan sesi berakhir.
  */
 class TokenAuthenticator(
     private val baseUrl: String,
@@ -64,7 +64,7 @@ class TokenAuthenticator(
 
             val tokenBaru = runBlocking { refresh() }
             if (tokenBaru == null) {
-                runBlocking { tokenManager.hapusSesi() }
+                runBlocking { tokenManager.akhiriSesi() }
                 return null
             }
             return ulangi(response.request, tokenBaru)
