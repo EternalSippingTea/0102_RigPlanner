@@ -139,7 +139,7 @@ fun HalamanPilihKomponen(
                             navigateBack()
                         })
                     }
-                ) { Text(if (viewModel.isGanti) "Ganti" else "Pasang") }
+                ) { Text(if (viewModel.isGanti) "Ganti Komponen" else "Pasang") }
             },
             dismissButton = { TextButton(onClick = { dipilih = null }) { Text(stringResource(R.string.batal)) } }
         )
