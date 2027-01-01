@@ -46,6 +46,10 @@ class FormKomponenViewModel(
         uiState = baru.copy(errors = if (uiState.errors.isEmpty()) emptyMap() else baru.cekInput(), pesanError = null)
     }
 
+    fun hapusPesan() {
+        uiState = uiState.copy(pesanError = null)
+    }
+
     fun simpan(onBerhasil: () -> Unit) {
         val errors = uiState.cekInput()
         if (errors.isNotEmpty()) {
@@ -54,7 +58,7 @@ class FormKomponenViewModel(
         }
 
         viewModelScope.launch {
-            uiState = uiState.copy(sedangProses = true)
+            uiState = uiState.copy(sedangProses = true, pesanError = null)
             try {
                 if (isBaru) repositoryKomponen.tambahKomponen(uiState.toKomponenRequest())
                 else repositoryKomponen.editKomponen(idKomponen, uiState.toKomponenRequest())
