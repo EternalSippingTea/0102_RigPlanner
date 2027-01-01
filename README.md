@@ -67,11 +67,20 @@ Berikut progress pengembangan berdasarkan riwayat commit.
 **Senin, 23 November 2026**
 - **Setup Proyek:** Proyek Android awal dengan Jetpack Compose ([`6e9efa3`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/6e9efa3)).
 
+### 30 November – 6 Desember 2026
+
+**Jumat, 4 Desember 2026**
+- **Perancangan:** Revisi SRS ke versi 0.2 (minimal Android 7.0, backend lokal, dan 6 tabel database). Belum ada commit kode pada minggu ini.
+
 ### 7 – 13 Desember 2026
 
 **Senin, 7 Desember 2026**
 - **Dependensi:** Library jaringan, navigasi, DataStore, dan serialization ([`9280c80`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/9280c80)).
 - **Dasar Navigasi:** Interface `DestinasiNavigasi` dan destinasi Login ([`7e81727`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/7e81727), [`0723d43`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/0723d43)).
+
+### 14 – 20 Desember 2026
+
+- Tidak ada perubahan pada aplikasi. Pengerjaan minggu ini ada di [backend](https://github.com/EternalSippingTea/0102_API_RigPlanner#3-progress-mingguan).
 
 ### 21 – 27 Desember 2026
 
@@ -109,7 +118,14 @@ Berikut progress pengembangan berdasarkan riwayat commit.
 - **Filter & Catatan:** Filter kategori komponen terpasang, filter konfigurasi pada catatan, dan pesan jika belum ada konfigurasi ([`dc95788`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/dc95788), [`a34059c`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/a34059c), [`a9d8d38`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/a9d8d38), [`027bb58`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/027bb58)).
 - **Tampilan Baru:** Kartu, filter, dan bilah atas yang seragam di semua halaman ([`7c5e6e4`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/7c5e6e4), [`7206716`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/7206716), [`c974c3e`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/c974c3e), [`cbfcbd7`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/cbfcbd7), [`ecbe0a0`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/ecbe0a0), [`eda4d16`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/eda4d16), [`d312a32`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/d312a32), [`d7327a6`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/d7327a6), [`4d7ba78`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/4d7ba78), [`3919d06`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/3919d06)).
 - **Navigasi Wishlist:** Tambah wishlist langsung dari menu Wishlist ([`b87c7ca`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/b87c7ca), [`3dd7025`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/3dd7025)).
-- **README:** Pembaruan status fitur dan progres ([`54274a6`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/54274a6), [`833edc7`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/833edc7)).
+- **Galat Formulir:** Galat jaringan dan server tampil sebagai snackbar di semua formulir ([`6c173c2`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/6c173c2), [`732e669`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/732e669), [`f4edad7`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/f4edad7), [`9b6856d`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/9b6856d), [`353118e`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/353118e), [`0ea0dd4`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/0ea0dd4), [`23f857a`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/23f857a)).
+- **Pesan Galat:** Jawaban server yang rusak mendapat pesan Bahasa Indonesia, dan format Rupiah pada pesan validasi ([`a152dd4`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/a152dd4), [`ba9088b`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/ba9088b)).
+- **Ekspor & Katalog:** Ekspor memakai data terbaru dari backend, dan komponen tidak ganda saat memuat halaman berikutnya ([`4ed0c8e`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/4ed0c8e), [`689756e`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/689756e), [`0c343bf`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/0c343bf)).
+- **Android 17:** `targetSdk` menjadi 36 ([`825047a`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/825047a)).
+- **Detail Catatan:** Catatan pada detail konfigurasi dapat dibuka ([`ae3ec34`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/ae3ec34), [`77123cb`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/77123cb)).
+- **Berkas Ekspor:** Status kompatibilitas ditulis dengan teks yang mudah dibaca ([`00fa16d`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/00fa16d), [`8cfb9cc`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/8cfb9cc)).
+- **Nama Tombol & Pesan:** Nama tombol mengikuti SRS, dan pesan angka spesifikasi sama dengan backend ([`b7b29fb`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/b7b29fb), [`5a6c062`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/5a6c062), [`42a67c0`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/42a67c0), [`f52e49d`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/f52e49d), [`c4fede3`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/c4fede3)).
+- **README:** Pembaruan status fitur dan progres ([`54274a6`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/54274a6), [`833edc7`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/833edc7), [`625e9d9`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/625e9d9)).
 
 ---
 
