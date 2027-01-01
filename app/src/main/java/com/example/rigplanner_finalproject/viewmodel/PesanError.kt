@@ -34,6 +34,11 @@ fun ambilPesanError(e: Exception): String = when (e) {
     else -> e.message ?: "Terjadi galat."
 }
 
+// REQ-69: saat ekspor, IOException berasal dari penyimpanan HP, bukan dari jaringan
+fun ambilPesanErrorEkspor(e: Exception): String =
+    if (e is IOException) "Berkas tidak dapat ditulis. Periksa ruang penyimpanan HP, lalu coba lagi."
+    else ambilPesanError(e)
+
 /**
  * Galat per kolom dari respons 409/422, misalnya { "email": "Email sudah terdaftar." },
  * supaya bisa ditampilkan di bawah kolom terkait (REQ-02).

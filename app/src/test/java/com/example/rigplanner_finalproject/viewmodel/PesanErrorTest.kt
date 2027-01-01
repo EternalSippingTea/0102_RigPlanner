@@ -6,6 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import retrofit2.HttpException
 import retrofit2.Response
+import java.io.IOException
 
 // Pesan galat dari backend harus sampai ke layar
 class PesanErrorTest {
@@ -33,6 +34,16 @@ class PesanErrorTest {
     fun errorsBerisiAngkaTetapTerbaca() {
         val e = galat(409, """{"code":"CATEGORY_FILLED","message":"Kategori RAM sudah terisi.","errors":{"existing_item_id":5}}""")
         assertEquals("Kategori RAM sudah terisi.", ambilPesanError(e))
+    }
+
+    // REQ-69: gagal menulis berkas bukan masalah koneksi
+    @Test
+    fun galatEksporTidakMenyebutServer() {
+        assertEquals(
+            "Berkas tidak dapat ditulis. Periksa ruang penyimpanan HP, lalu coba lagi.",
+            ambilPesanErrorEkspor(IOException("ENOSPC"))
+        )
+        assertEquals("Tidak dapat terhubung ke server. Pastikan backend berjalan.", ambilPesanError(IOException()))
     }
 
     @Test
