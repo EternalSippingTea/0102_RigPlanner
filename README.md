@@ -103,6 +103,14 @@ Berikut progress pengembangan berdasarkan riwayat commit.
 - **Tema & Orientasi:** Warna navy dan emas, ukuran huruf yang lebih kecil, dan orientasi portrait ([`e556133`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/e556133), [`b7ab599`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/b7ab599), [`f95fe2a`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/f95fe2a)).
 - **README:** Dokumentasi repositori ([`86a303e`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/86a303e)).
 
+**Jumat, 1 Januari 2027**
+- **Sesi Berakhir:** Status sesi berakhir disimpan dan ditampilkan di Login ([`1112af6`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/1112af6), [`238bd3c`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/238bd3c)).
+- **Penanganan Galat:** Beranda tidak crash saat backend mati, pesan khusus ekspor gagal beserta unit test, dan ekspor wishlist kosong ditolak ([`61f25e4`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/61f25e4), [`47bc490`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/47bc490), [`76e1b6e`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/76e1b6e)).
+- **Filter & Catatan:** Filter kategori komponen terpasang, filter konfigurasi pada catatan, dan pesan jika belum ada konfigurasi ([`dc95788`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/dc95788), [`a34059c`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/a34059c), [`a9d8d38`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/a9d8d38), [`027bb58`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/027bb58)).
+- **Tampilan Baru:** Kartu, filter, dan bilah atas yang seragam di semua halaman ([`7c5e6e4`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/7c5e6e4), [`7206716`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/7206716), [`c974c3e`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/c974c3e), [`cbfcbd7`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/cbfcbd7), [`ecbe0a0`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/ecbe0a0), [`eda4d16`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/eda4d16), [`d312a32`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/d312a32), [`d7327a6`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/d7327a6), [`4d7ba78`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/4d7ba78), [`3919d06`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/3919d06)).
+- **Navigasi Wishlist:** Tambah wishlist langsung dari menu Wishlist ([`b87c7ca`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/b87c7ca), [`3dd7025`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/3dd7025)).
+- **README:** Pembaruan status fitur dan progres ([`54274a6`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/54274a6)).
+
 ---
 
 ## 4. Cara Menjalankan
