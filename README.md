@@ -48,12 +48,13 @@ Nomor fitur mengikuti Bab 3 pada SRS.
 | Katalog Komponen | ✅ | Pencarian, filter, urutan harga, dan 20 item per halaman. |
 | Konfigurasi PC & Pilih Komponen | ✅ | Satu komponen per kategori, jumlah 1–4 untuk RAM dan Storage. |
 | Kompatibilitas & Estimasi Biaya | ✅ | Dihitung oleh backend, ditampilkan pada detail konfigurasi. |
-| Wishlist | ✅ | Penanda "Di bawah target" dan ekspor. |
-| Catatan Upgrade | ✅ | Per konfigurasi atau semua catatan. |
+| Wishlist | ✅ | Tambah dari menu Wishlist atau detail komponen, penanda "Di bawah target", dan ekspor. |
+| Catatan Upgrade | ✅ | Filter konfigurasi, status, dan prioritas. |
 | Ekspor & File Tersimpan | ✅ | Setiap akun memiliki folder berkas sendiri. |
 | Profil & Bantuan | ✅ | Info akun, panduan singkat, dan batasan aplikasi. |
-| Validasi formulir | ✅ | `viewmodel/Validasi.kt`, dengan 12 unit test bersama pesan galat. |
-| Penyempurnaan sesuai SRS | 🚧 | Penanganan galat di Beranda, pesan sesi berakhir, membuka detail setelah membuat konfigurasi, tambah dari menu Wishlist, filter kategori komponen terpasang, filter konfigurasi pada catatan, pesan galat ekspor, dan orientasi portrait. |
+| Validasi formulir | ✅ | `viewmodel/Validasi.kt`, dengan 13 unit test bersama pesan galat. |
+| Penanganan galat & sesi | ✅ | Aplikasi tetap berjalan saat backend mati, dan Login menampilkan pesan jika sesi berakhir. |
+| Tema aplikasi | ✅ | Navy dan emas, tema terang dan gelap, orientasi portrait (`ui/theme/`). |
 
 ---
 
@@ -99,6 +100,8 @@ Berikut progress pengembangan berdasarkan riwayat commit.
 - **Halaman Catatan & File:** Daftar, detail, dan form catatan, serta berkas tersimpan dan isinya ([`6d4e9ca`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/6d4e9ca), [`34f1bf6`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/34f1bf6), [`8727e7c`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/8727e7c), [`a4b9d5f`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/a4b9d5f)).
 - **Halaman Katalog, Konfigurasi & Wishlist:** Katalog, komponen, konfigurasi, pilih komponen, dan wishlist ([`10fa648`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/10fa648), [`c71848b`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/c71848b), [`4c28c07`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/4c28c07), [`b9765ed`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/b9765ed), [`92781ac`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/92781ac), [`5693040`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/5693040)).
 - **Integrasi Aplikasi:** Peta navigasi, teks dan izin jaringan, serta `MainActivity` ([`c853e92`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/c853e92), [`b678d16`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/b678d16), [`919eef7`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/919eef7), [`9943217`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/9943217), [`0e47304`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/0e47304)).
+- **Tema & Orientasi:** Warna navy dan emas, ukuran huruf yang lebih kecil, dan orientasi portrait ([`e556133`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/e556133), [`b7ab599`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/b7ab599), [`f95fe2a`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/f95fe2a)).
+- **README:** Dokumentasi repositori ([`86a303e`](https://github.com/EternalSippingTea/0102_RigPlanner/commit/86a303e)).
 
 ---
 
