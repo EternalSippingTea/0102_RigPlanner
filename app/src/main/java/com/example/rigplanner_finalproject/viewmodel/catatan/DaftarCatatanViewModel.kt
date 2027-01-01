@@ -7,9 +7,11 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.rigplanner_finalproject.modeldata.DataCatatan
+import com.example.rigplanner_finalproject.modeldata.DataKonfigurasi
 import com.example.rigplanner_finalproject.modeldata.toCatatanRequest
 import com.example.rigplanner_finalproject.modeldata.toUiStateForm
 import com.example.rigplanner_finalproject.repositori.catatan.RepositoryCatatan
+import com.example.rigplanner_finalproject.repositori.konfigurasi.RepositoryKonfigurasi
 import com.example.rigplanner_finalproject.uicontroller.route.catatan.DestinasiDaftarCatatan
 import com.example.rigplanner_finalproject.viewmodel.StatusUi
 import com.example.rigplanner_finalproject.viewmodel.ambilPesanError
@@ -19,16 +21,22 @@ import kotlinx.coroutines.launch
 
 /**
  * Daftar catatan per konfigurasi atau seluruhnya (REQ-59),
- * pencarian judul/isi dengan filter status dan prioritas (REQ-63),
+ * pencarian judul/isi dengan filter status, prioritas, dan konfigurasi (REQ-63),
  * dan tandai selesai langsung dari daftar (REQ-61).
  */
 class DaftarCatatanViewModel(
     savedStateHandle: SavedStateHandle,
-    private val repositoryCatatan: RepositoryCatatan
+    private val repositoryCatatan: RepositoryCatatan,
+    private val repositoryKonfigurasi: RepositoryKonfigurasi
 ) : ViewModel() {
 
     // null = semua catatan milik pengguna
-    val idKonfigurasi: Int? = (savedStateHandle.get<Int>(DestinasiDaftarCatatan.idKonfigurasiArg) ?: -1).takeIf { it != -1 }
+    var idKonfigurasi by mutableStateOf((savedStateHandle.get<Int>(DestinasiDaftarCatatan.idKonfigurasiArg) ?: -1).takeIf { it != -1 })
+        private set
+
+    // Pilihan untuk filter konfigurasi
+    var daftarKonfigurasi by mutableStateOf<List<DataKonfigurasi>>(emptyList())
+        private set
 
     var statusUi: StatusUi<List<DataCatatan>> by mutableStateOf(StatusUi.Loading)
         private set
@@ -63,6 +71,11 @@ class DaftarCatatanViewModel(
         loadCatatan()
     }
 
+    fun updateKonfigurasi(baru: Int?) {
+        idKonfigurasi = baru
+        loadCatatan()
+    }
+
     fun hapusPesanError() {
         pesanError = null
     }
@@ -71,6 +84,7 @@ class DaftarCatatanViewModel(
         viewModelScope.launch {
             statusUi = StatusUi.Loading
             statusUi = try {
+                if (daftarKonfigurasi.isEmpty()) daftarKonfigurasi = repositoryKonfigurasi.getKonfigurasi(null, null)
                 StatusUi.Success(repositoryCatatan.getCatatan(kataKunci.ifBlank { null }, status, prioritas, idKonfigurasi))
             } catch (e: Exception) {
                 StatusUi.Error(ambilPesanError(e))
