@@ -67,8 +67,8 @@ class ValidasiTest {
             assertEquals(harga, "Anggaran harus bilangan bulat lebih dari 0.", konfigurasi.copy(budget = harga).cekInput()["budget"])
         }
         for (harga in listOf("1000000000000", "9".repeat(30))) {
-            assertEquals("Harga maksimal Rp999.999.999.999.", cpu.copy(price = harga).cekInput()["price"])
-            assertEquals("Target harga maksimal Rp999.999.999.999.", wishlist.copy(targetPrice = harga).cekInput()["target_price"])
+            assertEquals("Harga maksimal Rp 999.999.999.999.", cpu.copy(price = harga).cekInput()["price"])
+            assertEquals("Target harga maksimal Rp 999.999.999.999.", wishlist.copy(targetPrice = harga).cekInput()["target_price"])
         }
         kosong(konfigurasi.copy(budget = "999999999999").cekInput())
     }

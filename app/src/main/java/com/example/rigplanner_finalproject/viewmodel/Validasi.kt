@@ -72,7 +72,7 @@ private fun cekHarga(nilai: String, label: String): String? {
     val harga = nilai.toLongOrNull() ?: if (semuaAngka(nilai)) Long.MAX_VALUE else 0
     return when {
         harga <= 0 -> "$label harus bilangan bulat lebih dari 0."
-        harga > BatasInput.HARGA -> "$label maksimal Rp${formatAngka(BatasInput.HARGA)}."
+        harga > BatasInput.HARGA -> "$label maksimal Rp ${formatAngka(BatasInput.HARGA)}."
         else -> null
     }
 }
