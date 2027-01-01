@@ -13,7 +13,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,6 +28,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -39,10 +39,15 @@ import com.example.rigplanner_finalproject.modeldata.FIELD_SPESIFIKASI
 import com.example.rigplanner_finalproject.modeldata.formatRupiah
 import com.example.rigplanner_finalproject.modeldata.spec
 import com.example.rigplanner_finalproject.uicontroller.route.komponen.DestinasiDetailKomponen
+import com.example.rigplanner_finalproject.view.BarisInfo
+import com.example.rigplanner_finalproject.view.KartuRig
 import com.example.rigplanner_finalproject.view.KonfirmasiHapusDialog
 import com.example.rigplanner_finalproject.view.KontenStatus
+import com.example.rigplanner_finalproject.view.LabelKecil
 import com.example.rigplanner_finalproject.view.RigTopAppBar
+import com.example.rigplanner_finalproject.view.TeksKeterangan
 import com.example.rigplanner_finalproject.viewmodel.PenyediaViewModel
+import com.example.rigplanner_finalproject.viewmodel.StatusUi
 import com.example.rigplanner_finalproject.viewmodel.komponen.DetailKomponenViewModel
 
 @Composable
@@ -55,7 +60,7 @@ fun HalamanDetailKomponen(
 ) {
     var konfirmasiHapus by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
-    val komponen = (viewModel.statusUi as? com.example.rigplanner_finalproject.viewmodel.StatusUi.Success)?.data
+    val komponen = (viewModel.statusUi as? StatusUi.Success)?.data
 
     LaunchedEffect(Unit) { viewModel.loadKomponen() }
     LaunchedEffect(viewModel.pesanError) {
@@ -118,21 +123,31 @@ private fun IsiDetailKomponen(komponen: DataKomponen, onTambahWishlist: () -> Un
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(komponen.name, style = MaterialTheme.typography.headlineSmall)
-        Text("${komponen.brand} · ${komponen.category} · ${if (komponen.isCustom) "Kustom" else "Bawaan"}")
-        Text(formatRupiah(komponen.price), style = MaterialTheme.typography.titleLarge)
-
-        // REQ-21: seluruh field spesifikasi
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Spesifikasi", style = MaterialTheme.typography.titleMedium)
-                HorizontalDivider()
-                BarisSpesifikasi(komponen)
+        KartuRig {
+            Text(komponen.name, style = MaterialTheme.typography.headlineSmall)
+            TeksKeterangan("${komponen.brand} · ${komponen.category}")
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    formatRupiah(komponen.price),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f)
+                )
+                LabelKecil(if (komponen.isCustom) "Kustom" else "Bawaan")
             }
         }
 
-        Text("Deskripsi", style = MaterialTheme.typography.titleMedium)
-        Text(komponen.description ?: "Tidak ada deskripsi.")
+        // REQ-21: seluruh field spesifikasi
+        KartuRig {
+            Text("Spesifikasi", style = MaterialTheme.typography.titleMedium)
+            HorizontalDivider()
+            BarisSpesifikasi(komponen)
+        }
+
+        KartuRig {
+            Text("Deskripsi", style = MaterialTheme.typography.titleMedium)
+            Text(komponen.description ?: "Tidak ada deskripsi.", style = MaterialTheme.typography.bodyMedium)
+        }
 
         Button(onClick = onTambahWishlist, modifier = Modifier.fillMaxWidth()) {
             Icon(Icons.Default.FavoriteBorder, contentDescription = null)
@@ -142,15 +157,10 @@ private fun IsiDetailKomponen(komponen: DataKomponen, onTambahWishlist: () -> Un
 }
 
 // Baris spesifikasi sesuai kategori, misalnya "Tipe RAM   DDR5".
-// Dipakai di halaman detail dan di dialog Pilih Komponen
+// Dipakai di detail komponen, detail wishlist, dan dialog Pilih Komponen
 @Composable
 fun BarisSpesifikasi(komponen: DataKomponen) {
     val fields = FIELD_SPESIFIKASI[komponen.category].orEmpty()
-    if (fields.isEmpty()) Text("Tidak ada spesifikasi khusus untuk kategori ini.")
-    fields.forEach { field ->
-        Row {
-            Text(field.label, modifier = Modifier.weight(1f))
-            Text(komponen.spec(field.key))
-        }
-    }
+    if (fields.isEmpty()) TeksKeterangan("Tidak ada spesifikasi khusus untuk kategori ini.")
+    fields.forEach { BarisInfo(it.label, komponen.spec(it.key)) }
 }

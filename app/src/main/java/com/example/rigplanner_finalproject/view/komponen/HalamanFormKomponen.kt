@@ -22,6 +22,7 @@ import com.example.rigplanner_finalproject.modeldata.DAFTAR_KATEGORI
 import com.example.rigplanner_finalproject.modeldata.FIELD_SPESIFIKASI
 import com.example.rigplanner_finalproject.uicontroller.route.komponen.DestinasiFormKomponen
 import com.example.rigplanner_finalproject.view.KolomTeks
+import com.example.rigplanner_finalproject.view.PesanGalatForm
 import com.example.rigplanner_finalproject.view.PilihanDropdown
 import com.example.rigplanner_finalproject.view.RigTopAppBar
 import com.example.rigplanner_finalproject.viewmodel.BatasInput
@@ -108,7 +109,7 @@ fun HalamanFormKomponen(
                 minLines = 3
             )
 
-            ui.pesanError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            PesanGalatForm(ui.pesanError, ui.errors)
 
             Button(
                 onClick = { viewModel.simpan(onBerhasil = navigateBack) },
